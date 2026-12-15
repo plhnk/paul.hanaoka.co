@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PassThrough } from 'stream';
 import { Readable } from 'stream';
-import archiver from 'archiver';
+import { ZipArchive } from 'archiver';
 import {
   parseChannelUrl,
   fetchChannelVideoMetadata,
@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
     const filename = `youtube-channel-export-${slug}-${date}.zip`;
 
     const passThrough = new PassThrough();
-    const archive = archiver('zip', { zlib: { level: 9 } });
+    const archive = new ZipArchive({ zlib: { level: 9 } });
     archive.pipe(passThrough);
     archive.append(JSON.stringify(data, null, 2), { name: 'metadata.json' });
     await archive.finalize();

@@ -13,7 +13,7 @@ describe('LazyWhenVisible', () => {
 
     vi.stubGlobal(
       'IntersectionObserver',
-      vi.fn((callback: (entries: IntersectionObserverEntry[]) => void) => {
+      vi.fn(function (callback: (entries: IntersectionObserverEntry[]) => void) {
         observerCallback = callback;
         return {
           observe,
